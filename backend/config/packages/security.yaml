@@ -49,6 +49,8 @@ security:
         # Restriction : Seuls les administrateurs peuvent accéder aux routes /api/users (Liste complète)
         - { path: ^/api/users$, roles: ROLE_ADMIN, methods: [GET] }
 
+        - { path: ^/api, roles: PUBLIC_ACCESS, methods: [OPTIONS] }
+
         # Autorisation générale : Seuls les utilisateurs authentifiés peuvent accéder aux autres routes /api
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 
